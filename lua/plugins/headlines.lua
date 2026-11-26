@@ -25,6 +25,12 @@ return {
         fat_headlines = false,
       },
     })
+    -- 移除 WinScrolled 全量重绘，避免长 Org 文件配合平滑滚动时掉帧；
+    -- 当前配置已禁用 bullets 与 fat_headlines，标题背景色无需随滚动位置重算。
+    vim.api.nvim_clear_autocmds({
+      group = "Headlines",
+      event = "WinScrolled",
+    })
     -- 首次打开即渲染；切换窗口或文件时同步刷新。
     vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType", "WinEnter" }, {
       group = vim.api.nvim_create_augroup("org_headline_refresh", { clear = true }),
